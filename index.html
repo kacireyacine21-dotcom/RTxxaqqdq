@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عيد أضحى مبارك</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(to bottom, #0a0a1a, #1a1a3a, #2d1b4e);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* النجوم المتلألأة */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; box-shadow: 0 0 2px white; }
+            50% { opacity: 1; box-shadow: 0 0 5px white, 0 0 10px gold; }
+        }
+
+        /* الحاويات الرئيسية */
+        .container {
+            position: relative;
+            text-align: center;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* العشب - في الأسفل */
+        .grass {
+            position: absolute;
+            bottom: 30px;
+            font-size: 60px;
+            animation: grassWave 1s infinite alternate;
+            z-index: 5;
+        }
+
+        @keyframes grassWave {
+            0% { transform: scaleY(1) rotate(-2deg); }
+            100% { transform: scaleY(1.15) rotate(2deg); }
+        }
+
+        /* الخروف */
+        .sheep-wrapper {
+            position: relative;
+            margin: 30px 0;
+        }
+
+        .sheep {
+            font-size: 100px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            position: relative;
+            z-index: 10;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* حالات الخروف */
+        .sheep.idle {
+            animation: sheepIdle 3s ease-in-out infinite;
+        }
+
+        .sheep.eating {
+            animation: sheepEat 0.5s ease-in-out infinite;
+        }
+
+        .sheep.jump {
+            animation: sheepJump 0.8s ease-out;
+        }
+
+        @keyframes sheepIdle {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(2deg); }
+        }
+
+        @keyframes sheepEat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(10px) rotate(-5deg); }
+        }
+
+        @keyframes sheepJump {
+            0% { transform: translateY(0) scale(1); }
+            30% { transform: translateY(-80px) scale(1.1); }
+            60% { transform: translateY(0) scale(0.9); }
+            80% { transform: translateY(-20px) scale(1.05); }
+            100% { transform: translateY(0) scale(1); }
+        }
+
+        /* النص -عيد مبارك */
+        .greeting {
+            font-size: 52px;
+            font-weight: bold;
+            color: #ffd700;
+            text-shadow: 
+                0 0 10px #ff6b00,
+                0 0 20px #ff6b00,
+                0 0 40px #ff8c00,
+                2px 2px 4px rgba(0,0,0,0.5);
+            opacity: 0;
+            animation: textAppear 2s ease forwards;
+            animation-delay: 0.5s;
+            padding: 10px 30px;
+            background: linear-gradient(135deg, rgba(255,107,0,0.2), rgba(255,215,0,0.2));
+            border-radius: 20px;
+            border: 2px solid rgba(255,215,0,0.5);
+        }
+
+        @keyframes textAppear {
+            0% { 
+                opacity: 0; 
+                transform: translateY(-30px) scale(0.5); 
+                filter: blur(10px);
+            }
+            60% { 
+                opacity: 1; 
+                transform: translateY(10px) scale(1.1); 
+                filter: blur(0);
+            }
+            100% { 
+                opacity: 1; 
+                transform: translateY(0) scale(1); 
+                filter: blur(0);
+            }
+        }
+
+        /* نص صغير للتعليمات */
+        .hint {
+            font-size: 16px;
+            color: rgba(255,255,255,0.6);
+            margin-top: 10px;
+            opacity: 0;
+            animation: hintFadeIn 1s ease forwards;
+            animation-delay: 2s;
+        }
+
+        @keyframes hintFadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        /* الفوانيس */
+        .lantern {
+            position: absolute;
+            font-size: 45px;
+            animation: lanternSwing 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 10px orange);
+        }
+
+        .lantern.left {
+            left: 8%;
+            top: 20%;
+            animation-delay: 0s;
+        }
+
+        .lantern.right {
+            right: 8%;
+            top: 20%;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes lanternSwing {
+            0%, 100% { transform: rotate(-8deg); }
+            50% { transform: rotate(8deg); }
+        }
+
+        /* القمر */
+        .moon {
+            position: absolute;
+            top: 8%;
+            right: 15%;
+            font-size: 70px;
+            animation: moonGlow 4s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px white);
+        }
+
+        @keyframes moonGlow {
+            0%, 100% { filter: drop-shadow(0 0 10px white); transform: scale(1); }
+            50% { filter: drop-shadow(0 0 30px gold); transform: scale(1.1); }
+        }
+
+        /* الألعاب النارية */
+        .firework {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        /* تفاعل الخروف - فقاعات حوار */
+        .speech-bubble {
+            position: absolute;
+            top: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            color: #333;
+            padding: 8px 15px;
+            border-radius: 15px;
+            font-size: 14px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            white-space: nowrap;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 5px solid transparent;
+            border-top-color: white;
+        }
+
+        .speech-bubble.show {
+            opacity: 1;
+        }
+
+        /* بالونات */
+        .balloon {
+            position: absolute;
+            font-size: 30px;
+            animation: balloonFloat 8s linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes balloonFloat {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            100% { transform: translateY(-100px) rotate(20deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- النجوم -->
+    <div class="stars" id="stars"></div>
+
+    <!-- القمر -->
+    <div class="moon">🌙</div>
+
+    <!-- الفوانيس -->
+    <div class="lantern left">🏮</div>
+    <div class="lantern right">🏮</div>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="container">
+        <!-- نص التحية -->
+        <div class="greeting">🌙عيد مبارك🎊</div>
+        
+        <!-- الخروف مع فقاعة الكلام -->
+        <div class="sheep-wrapper">
+            <div class="speech-bubble" id="speechBubble">مeeee! 🐑</div>
+            <div class="sheep idle" id="sheep">🐑</div>
+        </div>
+        
+        <!-- العشب -->
+        <div class="grass">🌿🌱🌿</div>
+        
+        <!-- التلميح -->
+        
+    </div>
+
+    <script>
+        // إضافة النجوم
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const starCount = 80;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 60 + '%';
+                star.style.animationDelay = Math.random() * 2 + 's';
+                
+                const size = Math.random() * 3 + 1;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // إضافة بالونات
+        function createBalloons() {
+            const colors = ['🎈', '🎉', '🎊', '🎁', '气球'];
+            
+            for (let i = 0; i < 10; i++) {
+                const balloon = document.createElement('div');
+                balloon.className = 'balloon';
+                balloon.textContent = ['🎈', '🎊'][Math.floor(Math.random() * 2)];
+                balloon.style.left = Math.random() * 100 + '%';
+                balloon.style.animationDelay = Math.random() * 8 + 's';
+                balloon.style.animationDuration = (Math.random() * 5 + 6) + 's';
+                document.body.appendChild(balloon);
+            }
+        }
+
+        // إنشاء الألعاب النارية
+        function createFirework() {
+            const colors = ['#ff0000', '#ff6b00', '#ffd700', '#00ff00', '#0099ff', '#ff00ff'];
+            
+            const centerX = window.innerWidth / 2 + (Math.random() - 0.5) * 200;
+            const centerY = window.innerHeight / 3;
+            
+            for (let i = 0; i < 40; i++) {
+                const firework = document.createElement('div');
+                firework.className = 'firework';
+                
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                firework.style.background = `radial-gradient(circle, ${color}, transparent)`;
+                firework.style.boxShadow = `0 0 6px ${color}, 0 0 12px ${color}`;
+                
+                firework.style.left = centerX + 'px';
+                firework.style.top = centerY + 'px';
+                
+                const size = Math.random() * 8 + 4;
+                firework.style.width = size + 'px';
+                firework.style.height = size + 'px';
+                
+                document.body.appendChild(firework);
+                
+                const angle = (Math.PI * 2 / 40) * i;
+                const velocity = Math.random() * 120 + 60;
+                const duration = Math.random() * 1.5 + 1;
+                
+                firework.animate([
+                    { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+                    { transform: `translate(${Math.cos(angle) * velocity}px, ${Math.sin(angle) * velocity}px) scale(0.2)`, opacity: 0 }
+                ], {
+                    duration: duration * 1000,
+                    easing: 'ease-out'
+                });
+                
+                setTimeout(() => {
+                    firework.remove();
+                }, duration * 1000);
+            }
+        }
+
+        // تفاعل الخروف
+        const sheep = document.getElementById('sheep');
+        const speechBubble = document.getElementById('speechBubble');
+        let isInteracting = false;
+        let clickCount = 0;
+
+        const messages = [
+            "مeeee! 🐑",
+            "لذيذ! 😋", 
+            "شكراً! 🎉",
+            "عيدكم مبروك! 🎊",
+            "هيا نأكل! 🍃"
+        ];
+
+        function interactWithSheep() {
+            if (isInteracting) return;
+            
+            isInteracting = true;
+            clickCount++;
+            
+            // إزالة الحركة السابقة
+            sheep.classList.remove('idle', 'eating', 'jump');
+            
+            // إضافة حركة القفز
+            sheep.classList.add('jump');
+            
+            // عرض رسالة
+            const message = messages[clickCount % messages.length];
+            speechBubble.textContent = message;
+            speechBubble.classList.add('show');
+            
+            // بعد انتهاء القفز
+            setTimeout(() => {
+                sheep.classList.remove('jump');
+                sheep.classList.add('eating');
+                
+                // إظهار فقاعة الأكل
+                speechBubble.textContent = "هممм... لذيذ! 😋";
+            }, 800);
+            
+            // إخفاء الفقاعة والعودة للحالة الطبيعية
+            setTimeout(() => {
+                speechBubble.classList.remove('show');
+                sheep.classList.remove('eating');
+                sheep.classList.add('idle');
+                isInteracting = false;
+                
+                // إنشاء ألعاب نارية عند التفاعل الثالث
+                if (clickCount % 3 === 0) {
+                    createFirework();
+                }
+            }, 2500);
+        }
+
+        // إضافة الحدث
+        sheep.addEventListener('click', interactWithSheep);
+        sheep.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            interactWithSheep();
+        });
+
+        // التفعيل
+        createStars();
+        createBalloons();
+
+        // إطلاق الألعاب النارية بشكل دوري
+        setInterval(createFirework, 4000);
+        
+        // أول إطلاق بعد ثانيتين
+        setTimeout(createFirework, 2000);
+    </script>
+</body>
+</html>
